@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200">
+<rect width="880" height="200" rx="16" fill="#0f1b3d"/>
+<g fill="none" stroke="#38bdf8" stroke-width="2">
+<rect x="30" y="55" width="170" height="90" rx="12"/>
+<rect x="247" y="55" width="170" height="90" rx="12"/>
+<rect x="464" y="55" width="170" height="90" rx="12"/>
+<rect x="681" y="55" width="170" height="90" rx="12"/>
+<path d="M207 100h30m-8-7 8 7-8 7M424 100h30m-8-7 8 7-8 7M641 100h30m-8-7 8 7-8 7"/>
+</g>
+<g fill="#e0f2fe" font-family="sans-serif" font-size="20" text-anchor="middle">
+<text x="115" y="107">FASTQ</text><text x="332" y="107">质量检查</text><text x="549" y="107">过滤与修剪</text><text x="766" y="107">下游分析</text>
+</g></svg>

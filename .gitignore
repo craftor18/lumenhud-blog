@@ -15,3 +15,16 @@ verify.out
 
 apps/**/target/
 apps/**/node_modules/
+
+# Desktop app build output, local settings and credentials
+apps/studio/release/
+apps/studio/src-tauri/gen/
+**/target/
+**/*.exe
+**/*.msi
+**/*.pdb
+apps/studio/settings.json
+**/tokens.json
+**/*.pem
+**/*.key
+!/apps/studio/docs/screenshots/

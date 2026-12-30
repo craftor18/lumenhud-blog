@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="540" rx="16" fill="url(#bg)"/>
+  <text x="440" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#0f172a">RNA-seq 差异表达火山图（DESeq2 · |log2FC| &gt; 1, padj &lt; 0.05）</text>
+  <rect x="85" y="64" width="745" height="404" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="85" y1="145" x2="830" y2="145"/><line x1="85" y1="226" x2="830" y2="226"/>
+    <line x1="85" y1="307" x2="830" y2="307"/><line x1="85" y1="388" x2="830" y2="388"/>
+    <line x1="271" y1="64" x2="271" y2="468"/><line x1="457" y1="64" x2="457" y2="468"/><line x1="643" y1="64" x2="643" y2="468"/>
+  </g>
+  <g stroke="#0ea5e9" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.75">
+    <line x1="364" y1="64" x2="364" y2="468"/><line x1="550" y1="64" x2="550" y2="468"/>
+    <line x1="85" y1="358" x2="830" y2="358"/>
+  </g>
+  <!-- Non-significant points -->
+  <g fill="#94a3b8" opacity="0.55">
+    <circle cx="442" cy="435" r="4"/><circle cx="468" cy="422" r="4"/><circle cx="418" cy="408" r="4"/>
+    <circle cx="495" cy="414" r="4"/><circle cx="388" cy="430" r="4"/><circle cx="520" cy="426" r="4"/>
+    <circle cx="456" cy="390" r="4"/><circle cx="430" cy="378" r="4"/><circle cx="484" cy="382" r="4"/>
+    <circle cx="405" cy="395" r="4"/><circle cx="512" cy="396" r="4"/><circle cx="470" cy="366" r="4"/>
+    <circle cx="340" cy="420" r="4"/><circle cx="580" cy="418" r="4"/><circle cx="310" cy="438" r="4"/>
+    <circle cx="608" cy="432" r="4"/><circle cx="446" cy="340" r="4"/><circle cx="466" cy="312" r="4"/>
+  </g>
+  <!-- Down-regulated (blue) -->
+  <g fill="#0284c7" opacity="0.88">
+    <circle cx="298" cy="295" r="5"/><circle cx="265" cy="242" r="5.5"/><circle cx="232" cy="198" r="6"/>
+    <circle cx="195" cy="152" r="6.5"/><circle cx="318" cy="322" r="4.5"/><circle cx="278" cy="276" r="5"/>
+    <circle cx="215" cy="224" r="5.5"/><circle cx="164" cy="128" r="6.5"/><circle cx="248" cy="176" r="5.5"/>
+  </g>
+  <!-- Up-regulated (amber/red) -->
+  <g fill="#ea580c" opacity="0.9">
+    <circle cx="592" cy="298" r="5"/><circle cx="628" cy="248" r="5.5"/><circle cx="668" cy="192" r="6"/>
+    <circle cx="712" cy="144" r="6.5"/><circle cx="748" cy="112" r="7"/><circle cx="576" cy="328" r="4.5"/>
+    <circle cx="645" cy="218" r="5.5"/><circle cx="695" cy="172" r="6"/><circle cx="614" cy="272" r="5"/>
+  </g>
+  <!-- Gene labels -->
+  <g font-family="ui-monospace,monospace" font-size="12" font-weight="600">
+    <text x="758" y="116" fill="#c2410c">IFNG</text>
+    <text x="722" y="148" fill="#c2410c">CXCL10</text>
+    <text x="678" y="190" fill="#c2410c">STAT1</text>
+    <text x="174" y="126" fill="#0369a1">MYC</text>
+    <text x="205" y="150" fill="#0369a1">CCND1</text>
+  </g>
+  <!-- Axes labels -->
+  <text x="457" y="512" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#334155">log2(Fold Change)</text>
+  <text x="28" y="266" text-anchor="middle" transform="rotate(-90 28 266)" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#334155">-log10(padj)</text>
+  <!-- Legend -->
+  <g font-family="system-ui,sans-serif" font-size="12" fill="#334155">
+    <circle cx="660" cy="84" r="5" fill="#ea580c"/><text x="670" y="88">上调 (Up: 142)</text>
+    <circle cx="660" cy="106" r="5" fill="#0284c7"/><text x="670" y="110">下调 (Down: 98)</text>
+    <circle cx="660" cy="128" r="4" fill="#94a3b8"/><text x="670" y="132">无显著差异</text>
+  </g>
+</svg>

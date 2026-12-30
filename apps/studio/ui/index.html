@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumenHUD Studio</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="vendor/rich-editor.css">
+</head>
+<body>
+<div class="bg"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <div class="particles" id="particles"></div></div>
+
+<div class="app">
+  <div class="titlebar">
+    <span class="dot-logo"></span>
+    <span class="tb-title">LumenHUD Studio</span>
+    <span class="tb-path" id="tbRepoPath">未选择仓库 · main</span>
+    <span class="spacer"></span>
+    <span class="sync-pill-row" id="tbSyncBadges"><span class="sync-dot" id="tbSyncDot"></span><span id="tbSyncLabel">本地 / GitHub / 线上</span></span>
+    <span style="margin-left:10px;opacity:.75">v0.3.0 · Rust 本地驱动</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/lumen-avatar.svg" alt="站点头像">
+      <div><div class="bt">LumenHUD</div><div class="bs">LUMENHUD STUDIO</div></div>
+    </div>
+    <div class="crumb" id="crumb"></div>
+    <span class="spacer"></span>
+    <div class="save-state" id="saveState"><span class="sd"></span><span id="saveText">本地仓库已同步 · 刚刚拉取</span></div>
+    <button class="btn" id="btnDraft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/></svg>保存草稿</button>
+    <button class="btn primary" id="btnPublish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3c1-5 4-8 9-9 0 5-2 9-6 12z"/><path d="M9 12H5l2-3h3M12 15v4l3-2v-3"/><circle cx="14.5" cy="8.5" r="1.2"/></svg>发布</button>
+    <button class="icon-btn" id="btnTheme" title="切换亮 / 暗主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </header>
+
+  <div class="bs-banner" id="bootstrapBanner" role="status" aria-live="polite">
+    <span class="bs-dot" id="bsDot"></span>
+    <span class="bs-msg" id="bsMsg"></span>
+    <div class="bs-actions" id="bsActions"></div>
+    <button class="bs-close" id="bsClose" title="关闭提示" aria-label="关闭提示">✕</button>
+  </div>
+
+  <div class="main">
+    <nav class="rail" aria-label="主导航">
+      <button class="rb" data-nav="new" id="navNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="tip">新建笔记</span></button>
+      <button class="rb" data-nav="edit" id="navEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l3 3"/></svg><span class="tip">编辑当前笔记</span></button>
+      <button class="rb" data-nav="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg><span class="tip">文章管理</span></button>
+      <button class="rb" data-nav="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span class="tip">图片 / 头像</span></button>
+      <button class="rb" data-nav="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v15H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-3 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg><span class="tip">每日快报</span></button>
+      <button class="rb" data-nav="pub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3c1-5 4-8 9-9 0 5-2 9-6 12z"/><path d="M9 12H5l2-3h3M12 15v4l3-2v-3"/><circle cx="14.5" cy="8.5" r="1.2"/></svg><span class="tip">发布与状态</span></button>
+      <span class="grow"></span>
+      <span class="rail-line"></span>
+      <button class="rb" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span class="tip">设置</span></button>
+    </nav>
+
+    <!-- ============ 新建页 ============ -->
+    <section class="view" id="view-new">
+      <div class="new-left">
+        <div class="glass hud-corners hero">
+          <div class="hero-txt">
+            <div class="kicker">NEW RECORD · 新建记录</div>
+            <h1>今天想记点<em>什么</em>？</h1>
+            <p>选好类型和模板，一键进入编辑；也可以直接把 .md 文件拖进来，自动识别标题、日期、分类和标签。</p>
+          </div>
+          <div class="hero-art"><span class="c"></span><span class="c2"></span><img src="assets/lumen-avatar.svg" alt=""><span class="badge">＋</span></div>
+        </div>
+
+        <div class="glass step">
+          <div class="step-h"><span class="n">1</span><h2>选择类型</h2><span class="hint">对应仓库里的两个内容集合</span></div>
+          <div class="type-grid" id="typeGrid">
+            <button class="type-card sel" data-type="notes">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></span>
+              <span><span class="tt">学习笔记</span><span class="td">知识点、流程、软件用法 · <code>src/content/notes/</code></span></span>
+              <span class="chk">✓</span>
+            </button>
+            <button class="type-card" data-type="logs">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M3 7h3M3 12h3M3 17h3"/></svg></span>
+              <span><span class="tt">工作日志</span><span class="td">每日进展、项目记录 · <code>src/content/logs/</code> · 可填心情 / 工时</span></span>
+              <span class="chk">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass step">
+          <div class="step-h"><span class="n">2</span><h2>选择模板</h2><span class="hint">模板会填入预设的 Markdown 骨架和默认分类</span></div>
+          <div class="tpl-grid" id="tplGrid"></div>
+        </div>
+
+        <div class="glass step">
+          <div class="step-h"><span class="n">3</span><h2>基本信息</h2><span class="hint">都可以稍后在编辑页右侧修改</span></div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px">
+            <div class="fld" style="margin:0"><label>标题 <code>title</code></label><input class="inp" id="newTitle" placeholder="留空则用模板默认标题"></div>
+            <div class="fld" style="margin:0"><label>分类 <code>category</code></label><input class="inp" id="newCat" list="catList"><datalist id="catList"></datalist></div>
+            <div class="fld" style="margin:0"><label>存放目录</label><select class="sel" id="newDir"></select></div>
+          </div>
+        </div>
+
+        <div class="glass new-foot">
+          <div class="summary" id="newSummary"></div>
+          <button class="btn" id="btnBlank">空白笔记</button>
+          <button class="btn primary" id="btnStart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg>开始写作</button>
+        </div>
+      </div>
+
+      <div class="new-right">
+        <div class="glass hud-corners drop">
+          <div class="step-h" style="margin:0"><span class="n">⇩</span><h2>导入 Markdown</h2><span class="hint">.md / .mdx</span></div>
+          <div class="drop-zone" id="dropZone">
+            <div class="dz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+            <b>把 .md 文件拖到这里</b>
+            <small>或点击选择文件 · 也支持一次拖入多个<br>自动解析 frontmatter，缺失时按首个标题 / 文件名补齐</small>
+            <input type="file" id="fileInput" accept=".md,.mdx,text/markdown" multiple hidden>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn sm ghost" id="btnDemoImport" style="flex:1;justify-content:center">用示例文件演示解析</button>
+          </div>
+          <div class="parsed" id="parsed"></div>
+        </div>
+
+        <div class="glass recent">
+          <h3>最近编辑 <span class="cnt">本地仓库 · 按修改时间</span></h3>
+          <ul id="recentList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 编辑页 ============ -->
+    <section class="view" id="view-edit">
+      <div class="glass ed-head">
+        <button class="icon-btn back" id="btnBack" title="返回新建页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="type-pill" id="edType">学习笔记</span>
+        <input class="title-input" id="edTitle" placeholder="无标题笔记">
+        <span class="slug" id="edSlug"></span>
+        <span class="draft-pill" id="edDraftPill">草稿</span>
+        <div class="seg" id="modeSeg">
+          <button data-mode="split" class="on" title="左右分栏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>分栏</button>
+          <button data-mode="edit" title="仅编辑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg>编辑</button>
+          <button data-mode="preview" title="仅预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>预览</button>
+          <button data-mode="rich" title="富文本 / 积木式编辑 (Ctrl+4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="14" y="12" width="7" height="8" rx="1.5"/></svg>富文本</button>
+          <button data-mode="focus" title="专注模式 Ctrl+Shift+F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>专注</button>
+        </div>
+        <button class="icon-btn" id="btnPanel" title="显示 / 隐藏右侧面板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+      </div>
+
+      <div class="ed-body" id="edBody">
+        <div class="glass hud-corners editor-wrap">
+          <div class="toolbar" id="toolbar">
+            <button class="tb" data-cmd="h1" title="一级标题"><span class="h">H1</span></button>
+            <button class="tb" data-cmd="h2" title="二级标题"><span class="h">H2</span></button>
+            <button class="tb" data-cmd="h3" title="三级标题"><span class="h">H3</span></button>
+            <span class="tsep"></span>
+            <button class="tb" data-cmd="bold" title="加粗 Ctrl+B"><b>B</b></button>
+            <button class="tb" data-cmd="italic" title="斜体 Ctrl+I"><i>I</i></button>
+            <button class="tb" data-cmd="strike" title="删除线"><s>S</s></button>
+            <button class="tb" data-cmd="icode" title="行内代码"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+            <span class="tsep"></span>
+            <button class="tb" data-cmd="ul" title="无序列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></button>
+            <button class="tb" data-cmd="ol" title="有序列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 5h1.5v4M4 9h3M4 14.5c0-1 2-1 2 0 0 .7-2 1.5-2 2.5h2.2"/></svg></button>
+            <button class="tb" data-cmd="task" title="待办清单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><path d="M5 7.5l1.5 1.5L9 6"/><path d="M13 7.5h8M13 16.5h8"/><rect x="3" y="13" width="7" height="7" rx="1.5"/></svg></button>
+            <button class="tb" data-cmd="quote" title="引用"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v5a4 4 0 0 1-4 4M15 7h4v5a4 4 0 0 1-4 4"/></svg></button>
+            <span class="tsep"></span>
+            <button class="tb" data-cmd="code" title="代码块"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span style="font-size:11px">代码块</span></button>
+            <button class="tb" data-cmd="table" title="表格"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></button>
+            <button class="tb" data-cmd="math" title="行内公式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H6l6 7-6 7h12"/></svg></button>
+            <button class="tb" data-cmd="mathblock" title="公式块">$$</button>
+            <button class="tb" data-cmd="callout" title="提示框"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16.5v.1"/></svg></button>
+            <button class="tb" data-cmd="link" title="链接 Ctrl+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+            <button class="tb" data-cmd="image" title="插入图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button>
+            <span class="spacer"></span>
+            <span class="tsep"></span><button class="tb" id="btnFind" title="查找与替换 (Ctrl+F)">查找</button><span class="slash-hint">输入 <kbd>/</kbd> 唤出命令菜单</span>
+          </div>
+          <div class="panes" id="panes">
+            <div class="pane edit-pane" id="editPane">
+              <span class="pane-label">MARKDOWN</span>
+              <div class="md-area">
+                <div class="gutter" id="gutter"></div>
+                <textarea class="md-input" id="mdInput" spellcheck="false" placeholder="开始写点什么… 输入 / 插入标题、代码块、表格、公式"></textarea>
+              </div>
+              <div class="slash glass" id="slash"></div>
+              <div class="img-drop" id="imgDrop">松开以插入图片（保存到 public/images/ 并自动压缩）</div>
+              <input type="file" id="imgInput" accept="image/*" multiple hidden>
+            </div>
+            <div class="pane preview-pane">
+              <span class="pane-label">预览 · 与站点渲染一致</span>
+              <article class="preview" id="preview"></article>
+            </div>
+            <div class="pane rt-pane" id="richPane" aria-label="富文本积木编辑器"></div>
+          </div>
+        </div>
+
+        <aside class="glass side" id="side">
+          <div class="side-tabs" id="sideTabs">
+            <button data-tab="meta" class="on">属性</button>
+            <button data-tab="toc">大纲</button>
+            <button data-tab="hist">历史</button>
+            <button data-tab="keys">快捷键</button>
+          </div>
+          <div class="side-body">
+            <div class="side-pane on" data-pane="meta" id="metaPane"></div>
+            <div class="side-pane" data-pane="toc">
+              <div class="mini-stats" id="tocStats"></div>
+              <ul class="toc" id="toc"></ul>
+            </div>
+            <div class="side-pane" data-pane="hist">
+              <div class="side-h">本地快照 <span class="cnt">自动保存时生成</span></div>
+              <ul class="hist" id="hist"></ul>
+              <div class="side-h" style="margin-top:14px">Git 记录 <span class="cnt">该文件</span></div>
+              <ul class="hist">
+                <li><span class="ht">12-28 21:14</span><span>content: 补充比对参数说明</span></li>
+                <li><span class="ht">12-26 09:02</span><span>content: 新建笔记</span></li>
+              </ul>
+            </div>
+            <div class="side-pane" data-pane="keys">
+              <div class="keys">
+                <span>保存草稿</span><kbd>Ctrl S</kbd>
+                <span>发布</span><kbd>Ctrl Shift P</kbd>
+                <span>加粗 / 斜体</span><kbd>Ctrl B / I</kbd>
+                <span>插入链接</span><kbd>Ctrl K</kbd>
+                <span>斜杠命令</span><kbd>/</kbd>
+                <span>切换分栏 / 编辑 / 预览</span><kbd>Ctrl 1 / 2 / 3</kbd>
+                <span>专注模式</span><kbd>Ctrl Shift F</kbd>
+                <span>右侧面板</span><kbd>Ctrl \</kbd>
+                <span>亮 / 暗主题</span><kbd>Ctrl Shift L</kbd>
+                <span>查找替换</span><kbd>Ctrl F</kbd>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="glass statusbar">
+        <span class="s-item">字数 <b id="stWords">0</b></span><span class="dotsep"></span>
+        <span class="s-item">字符 <b id="stChars">0</b></span><span class="dotsep"></span>
+        <span class="s-item">预计阅读 <b id="stRead">0 分钟</b></span><span class="dotsep"></span>
+        <span class="s-item">行 <b id="stLine">1</b>，列 <b id="stCol">1</b></span><span class="dotsep"></span>
+        <span class="s-item" id="stOutline">标题 0</span>
+        <span class="spacer"></span>
+        <span class="s-item" id="stSave">已自动保存到本地</span><span class="dotsep"></span>
+        <span class="s-item">Markdown</span><span class="dotsep"></span>
+        <span class="s-item lnk" id="stKeys">快捷键 <kbd>?</kbd></span>
+      </footer>
+    </section>
+
+    <!-- ============ 文章管理 ============ -->
+    <section class="view-page" id="view-lib">
+      <div class="glass hud-corners page-head">
+        <div>
+          <h2>文章管理</h2>
+          <p id="libSubtitle">同步显示所管理博客中的全部学习笔记与工作日志</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="btnLibPull">拉取远端最新</button>
+          <button class="btn primary" id="btnLibNew">新建笔记</button>
+        </div>
+      </div>
+      <div class="glass filter-bar">
+        <input type="search" id="libSearch" placeholder="搜索标题、摘要、分类、标签或文件路径…">
+        <select id="libFilterCol">
+          <option value="all">全部集合</option>
+          <option value="notes">学习笔记 (notes)</option>
+          <option value="logs">工作日志 (logs)</option>
+        </select>
+        <select id="libFilterDraft">
+          <option value="all">全部状态</option>
+          <option value="published">已发布</option>
+          <option value="draft">草稿</option>
+        </select>
+        <select id="libFilterCat">
+          <option value="all">全部分类</option>
+        </select>
+        <select id="libSort" aria-label="排序方式">
+          <option value="recent">按修改时间</option>
+          <option value="title">按标题排序</option>
+          <option value="words">按字数从多到少</option>
+        </select>
+      </div>
+      <div class="article-grid" id="libGrid"></div>
+    </section>
+
+    <!-- ============ 图片库 ============ -->
+    <section class="view-page" id="view-img">
+      <div class="glass hud-corners page-head">
+        <div>
+          <h2>图片库 · public/images/</h2>
+          <p id="imgSubtitle">浏览仓库内图片、查看文章引用关系，支持上传并自动复制 Markdown 路径</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input type="file" id="imgUploadInput" accept="image/*" style="display:none">
+          <button class="btn" id="btnImgRefresh">刷新列表</button>
+          <button class="btn primary" id="btnImgUpload">上传图片到仓库</button>
+        </div>
+      </div>
+      <div class="img-grid" id="imgGrid"></div>
+    </section>
+
+    <!-- ============ 每日快报 ============ -->
+    <section class="view-page" id="view-daily">
+      <div class="glass hud-corners page-head">
+        <div>
+          <h2>每日快报 · daily-digest.yml</h2>
+          <p>查看最近一次云端定时抓取结果与本地快报数据，支持通过 GitHub 官方 API 手动重跑</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="btnDailyRefresh">刷新状态</button>
+          <button class="btn primary" id="btnDailyTrigger">手动重跑每日快报</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="glass panel-box">
+          <h3><span>最近运行记录 (GitHub Actions)</span><span class="pill" id="dailyRunCount">0 条</span></h3>
+          <ul class="run-list" id="dailyRuns"></ul>
+        </div>
+        <div class="glass panel-box">
+          <h3><span>本地快报摘要 (src/data/daily-digest.json)</span><span class="pill notes" id="dailyDateBadge">--</span></h3>
+          <ul class="run-list" id="dailyItems"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 发布与三端状态 ============ -->
+    <section class="view-page" id="view-pub">
+      <div class="glass hud-corners page-head">
+        <div>
+          <h2>发布与三端同步状态</h2>
+          <p id="pubSyncSummary">对比本地仓库、GitHub main 与线上生产部署版本</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="btnSyncRefresh">刷新三端对比</button>
+          <button class="btn" id="btnSyncPull">拉取并变基</button>
+          <button class="btn" id="btnDryRunPublish">演练发布 (Dry-run)</button>
+          <button class="btn primary" id="btnRealPublishFromPage">一键发布到线上</button>
+        </div>
+      </div>
+
+      <div class="sync-grid">
+        <div class="glass hud-corners sync-card">
+          <div class="sc-label"><span>1. 本地工作副本</span><span class="pill" id="scLocalPill">--</span></div>
+          <div class="sc-sha" id="scLocalSha">-------</div>
+          <div class="sc-sub" id="scLocalSub">分支 main · 等待检查</div>
+        </div>
+        <div class="glass hud-corners sync-card">
+          <div class="sc-label"><span>2. GitHub origin/main</span><span class="pill" id="scGhPill">--</span></div>
+          <div class="sc-sha" id="scGhSha">-------</div>
+          <div class="sc-sub" id="scGhSub">your-username/lumenhud-blog</div>
+        </div>
+        <div class="glass hud-corners sync-card">
+          <div class="sc-label"><span>3. Vercel 线上生产</span><span class="pill" id="scVcPill">--</span></div>
+          <div class="sc-sha" id="scVcSha">-------</div>
+          <div class="sc-sub" id="scVcSub">example.com · lumenhud-blog</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="glass panel-box">
+          <h3><span>本地未提交改动</span><span class="pill" id="pubChangedCount">0 个文件</span></h3>
+          <ul class="run-list" id="pubChangedList"></ul>
+        </div>
+        <div class="glass panel-box">
+          <h3><span>GitHub Actions 最近部署</span><span class="pill notes">官方 API</span></h3>
+          <ul class="run-list" id="pubActionRuns"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 设置与凭据 ============ -->
+    <section class="view-page" id="view-settings">
+      <div class="glass hud-corners page-head">
+        <div>
+          <h2>设置与凭据安全</h2>
+          <p>所有令牌仅存于 Windows 凭据管理器，绝不写入仓库、日志文件或 settings.json</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="btnOpenWizard">打开设置向导</button>
+          <button class="btn primary" id="btnSaveSettings">保存设置</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="glass panel-box site-config-panel" id="siteConfigPanel" style="grid-column:1 / -1">
+          <h3><span>博客站点与发布目标</span><button class="btn" id="btnImportSite">从本地博客读取站点信息</button></h3>
+          <div class="config-grid">
+<div class="form-row"><label for="set_repo_owner"><span>GitHub 用户名 / 组织</span></label><input id="set_repo_owner" data-config="repo_owner" placeholder="your-username" autocomplete="off"></div>
+<div class="form-row"><label for="set_repo_name"><span>GitHub 博客仓库名</span></label><input id="set_repo_name" data-config="repo_name" placeholder="lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="set_clone_dir_name"><span>默认克隆目录名</span></label><input id="set_clone_dir_name" data-config="clone_dir_name" placeholder="lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="set_site_title"><span>站点名称</span></label><input id="set_site_title" data-config="site_title" placeholder="LumenHUD" autocomplete="off"></div>
+<div class="form-row"><label for="set_site_url"><span>站点地址</span></label><input id="set_site_url" data-config="site_url" placeholder="https://example.com" autocomplete="off"></div>
+<div class="form-row"><label for="set_github_pages_url"><span>GitHub Pages 地址（可选）</span></label><input id="set_github_pages_url" data-config="github_pages_url" placeholder="https://your-username.github.io/lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="set_git_author_name"><span>站点作者 / Git 作者名称</span></label><input id="set_git_author_name" data-config="git_author_name" placeholder="示例作者" autocomplete="off"></div>
+<div class="form-row"><label for="set_git_author_email"><span>Git 作者邮箱（可选）</span></label><input id="set_git_author_email" data-config="git_author_email" placeholder="author@example.com" autocomplete="off"></div>
+<div class="form-row"><label for="set_vercel_project_id"><span>Vercel 项目 ID</span></label><input id="set_vercel_project_id" data-config="vercel_project_id" placeholder="prj_YOUR_PROJECT_ID" autocomplete="off"></div>
+<div class="form-row"><label for="set_vercel_project_name"><span>Vercel 项目名称</span></label><input id="set_vercel_project_name" data-config="vercel_project_name" placeholder="lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="set_vercel_team_id"><span>Vercel 团队 ID（个人账户留空）</span></label><input id="set_vercel_team_id" data-config="vercel_team_id" placeholder="team_YOUR_TEAM_ID" autocomplete="off"></div>
+          </div>
+          <div class="cred-hint" style="margin-top:12px">
+            默认值是 LumenHUD 模板的占位配置，发布前请改成你自己的博客。若使用 GitHub Pages，可把「站点地址」设为 GitHub Pages 地址（包含子路径）。
+            配置保存在 <code id="configFilePath">%APPDATA%\lumenhud-studio\settings.json</code>，可通过界面保存，也可以关闭应用后手动编辑。
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><button class="btn" id="btnOpenSite">打开站点</button><button class="btn" id="btnOpenPages">打开 GitHub Pages</button><button class="btn primary" id="btnSaveSiteConfig">保存设置</button></div>
+          </div>
+        </div>
+        <div class="glass panel-box">
+          <h3><span>仓库与 Git 配置</span></h3>
+          <div class="form-row">
+            <label><span>本地仓库路径</span><span>repo_path</span></label>
+            <div class="form-inline">
+              <input id="setRepoPath" placeholder="例如 D:\Blog\lumenhud-blog">
+              <button class="btn" id="btnPickRepoDir">选择目录</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label><span>Git 推送认证方式</span><span>官方渠道</span></label>
+            <select id="setGitAuthMode">
+              <option value="httpstoken">HTTPS + GitHub 细粒度令牌（推荐，免配置 SSH）</option>
+              <option value="ssh">本机已有 SSH 密钥 (git@github.com)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label><span>图片保存目录</span><span>相对仓库根目录</span></label>
+            <input id="setImageDir" placeholder="public/images/uploads">
+          </div>
+          <div class="form-row">
+            <label><span>编辑器字号 (px) / 自动保存间隔 (秒)</span></label>
+            <div class="form-inline">
+              <input id="setFontSize" type="number" min="12" max="22" value="14">
+              <input id="setAutosaveSec" type="number" min="2" max="60" value="5">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="setDefaultEditorMode"><span>默认编辑模式</span><span>打开笔记或下次启动时默认使用</span></label>
+            <select id="setDefaultEditorMode">
+              <option value="markdown">Markdown 分栏（源码 + 预览）</option>
+              <option value="rich">富文本 / 积木式编辑（所见即所得）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="glass panel-box">
+          <h3><span>官方 API 凭据（Windows 凭据管理器）</span><span class="pill ok" id="credBackendBadge">--</span></h3>
+          <div class="cred-hint">
+            凭据写入操作系统原生凭据库（服务名 <code>dev.lumenhud.studio</code>），输入框留空不会覆盖已有凭据。
+          </div>
+          <div class="form-row">
+            <label><span>GitHub 细粒度令牌 (Contents + Actions 读写)</span><span id="ghCredStatus">未配置</span></label>
+            <div class="form-inline">
+              <input id="setGhToken" type="password" placeholder="粘贴 GitHub 细粒度令牌（保存后不回显）">
+              <button class="btn" id="btnClearGh">清除</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label><span>Vercel 个人访问令牌 (Direct Deploy)</span><span id="vcCredStatus">未配置</span></label>
+            <div class="form-inline">
+              <input id="setVcToken" type="password" placeholder="粘贴 Vercel Token（用于 SHA-1 增量极速部署）">
+              <button class="btn" id="btnClearVc">清除</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button class="btn primary" id="btnSaveCreds">存入系统凭据库</button>
+            <button class="btn" id="btnVerifyCreds">验证 Git / GitHub / Vercel 连通性</button>
+          </div>
+          <div class="cred-hint" id="verifyResultBox" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="fab" id="fab">
+  <button class="sat" style="--x:-52px;--y:-6px" data-fab="toc" title="大纲">纲</button>
+  <button class="sat" style="--x:-44px;--y:-34px" data-fab="image" title="插入图片">图</button>
+  <button class="sat" style="--x:-20px;--y:-52px" data-fab="focus" title="专注">◎</button>
+  <button class="core" id="fabCore" title="快捷圆盘">＋</button>
+</div>
+
+<!-- 发布进度 -->
+<div class="overlay" id="pubOverlay">
+  <div class="glass hud-corners modal" role="dialog" aria-label="发布进度">
+    <button class="icon-btn close" id="pubClose" title="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3c1-5 4-8 9-9 0 5-2 9-6 12z"/><path d="M9 12H5l2-3h3M12 15v4l3-2v-3"/><circle cx="14.5" cy="8.5" r="1.2"/></svg>发布到线上</h3>
+    <div class="msub" id="pubSub">校验并变基提交 → 并行推送 GitHub main 与 Vercel 增量部署 → 核验线上页面 200</div>
+    <div class="pub-summary" id="pubSummary"></div>
+    <div class="pub-bar"><i id="pubBar"></i></div>
+    <ul class="pub-steps" id="pubSteps"></ul>
+    <div class="pub-note" id="pubNote">凭据仅存 Windows 凭据管理器，绝不写入仓库或日志。推送前自动变基合并每日快报，绝不强推；Vercel 仅并发上传缺失的 SHA-1 文件，预计 30–60 秒上线。</div>
+    <div class="modal-foot">
+      <button class="btn" id="pubBg">后台运行</button>
+      <button class="btn sky" id="pubOpen" style="display:none">打开线上页面</button>
+      <button class="btn primary" id="pubDone" style="display:none">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- 首次运行引导向导 -->
+<div class="overlay" id="wizardOverlay">
+  <div class="glass hud-corners modal wizard-modal" role="dialog" aria-modal="true" aria-label="首次使用引导">
+    <button class="icon-btn close" id="wizClose" title="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3>欢迎使用 LumenHUD Studio</h3>
+    <div class="msub">先创建自己的 LumenHUD 博客仓库，再填写站点信息和授权令牌。令牌只存入 Windows 凭据管理器。</div>
+    <div class="wizard-columns">
+      <div>
+        <h4>1. 博客与发布目标</h4>
+        <div class="wizard-pair">
+<div class="form-row"><label for="wiz_repo_owner"><span>GitHub 用户名 / 组织</span></label><input id="wiz_repo_owner" data-config="repo_owner" placeholder="your-username" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_repo_name"><span>GitHub 博客仓库名</span></label><input id="wiz_repo_name" data-config="repo_name" placeholder="lumenhud-blog" autocomplete="off"></div>
+        </div>
+        <div class="form-row">
+          <label for="wizRepoPath"><span>本地仓库目录（已有目录，或指定空目录用于克隆）</span></label>
+          <div class="form-inline">
+            <input id="wizRepoPath" placeholder="例如 D:\Blog\lumenhud-blog">
+            <button class="btn" id="wizPickDir">浏览…</button>
+            <button class="btn sky" id="wizCloneBtn">一键克隆</button>
+          </div>
+        </div>
+<div class="form-row"><label for="wiz_site_title"><span>站点名称</span></label><input id="wiz_site_title" data-config="site_title" placeholder="LumenHUD" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_site_url"><span>站点地址</span></label><input id="wiz_site_url" data-config="site_url" placeholder="https://example.com" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_git_author_name"><span>站点作者 / Git 作者名称</span></label><input id="wiz_git_author_name" data-config="git_author_name" placeholder="示例作者" autocomplete="off"></div>
+        <details class="wizard-details" open>
+          <summary>Vercel 项目与更多选项</summary>
+          <div class="wizard-pair">
+<div class="form-row"><label for="wiz_vercel_project_id"><span>Vercel 项目 ID</span></label><input id="wiz_vercel_project_id" data-config="vercel_project_id" placeholder="prj_YOUR_PROJECT_ID" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_vercel_project_name"><span>Vercel 项目名称</span></label><input id="wiz_vercel_project_name" data-config="vercel_project_name" placeholder="lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_vercel_team_id"><span>Vercel 团队 ID（个人账户留空）</span></label><input id="wiz_vercel_team_id" data-config="vercel_team_id" placeholder="team_YOUR_TEAM_ID" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_clone_dir_name"><span>默认克隆目录名</span></label><input id="wiz_clone_dir_name" data-config="clone_dir_name" placeholder="lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_github_pages_url"><span>GitHub Pages 地址（可选）</span></label><input id="wiz_github_pages_url" data-config="github_pages_url" placeholder="https://your-username.github.io/lumenhud-blog" autocomplete="off"></div>
+<div class="form-row"><label for="wiz_git_author_email"><span>Git 作者邮箱（可选）</span></label><input id="wiz_git_author_email" data-config="git_author_email" placeholder="author@example.com" autocomplete="off"></div>
+          </div>
+        </details>
+      </div>
+      <div>
+        <h4>2. 授权令牌</h4>
+        <div class="form-row">
+          <label for="wizGhToken"><span>GitHub 细粒度令牌 (Fine-grained token)</span></label>
+          <input id="wizGhToken" type="password" autocomplete="off" placeholder="粘贴 GitHub 细粒度令牌（仅存 Windows 凭据管理器）">
+          <div class="cred-hint">在 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens 创建。Repository access 选择 Only select repositories，只授权你自己的博客仓库；权限勾选 Contents 和 Actions 的 Read and write（Metadata 会自动设为只读）。</div>
+        </div>
+        <div class="form-row">
+          <label for="wizVcToken"><span>Vercel 访问令牌</span></label>
+          <input id="wizVcToken" type="password" autocomplete="off" placeholder="粘贴 Vercel Access Token（仅存 Windows 凭据管理器）">
+          <div class="cred-hint">在 Vercel → Account Settings → Tokens 创建，Scope 选择博客项目所在的账户或团队。项目 ID 可在 Vercel 项目的 Settings → General 中查看。</div>
+        </div>
+        <div class="form-row">
+          <label for="wizGitAuthMode"><span>Git 推送认证方式</span></label>
+          <select id="wizGitAuthMode"><option value="httpstoken">HTTPS + GitHub 细粒度令牌（推荐）</option><option value="ssh">本机已有 SSH 密钥</option></select>
+        </div>
+        <div class="cred-hint" style="margin-top:12px">已保存的令牌不会回显；留空会保留原有令牌。只想离线写作时，可以稍后配置。详细步骤见 LumenHUD 仓库中的 README。</div>
+        <div id="wizError" role="alert" style="display:none;margin-top:12px;color:var(--err);font-size:12.5px"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="wizSkip">稍后配置</button>
+      <button class="btn primary" id="wizFinish">保存并进入工作台</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script src="vendor/rich-editor.bundle.js"></script>
+<script src="lightbox.js"></script>
+<script src="defaults.js"></script>
+<script src="app.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
