@@ -1,0 +1,31 @@
+---
+// 原创 SVG 装饰：同心圆环 + 六边形网格组成的「轨道格阵」，纯几何图形，不含任何第三方素材。
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+const hex: string[] = [];
+for (let row = 0; row < 5; row++) {
+  for (let col = 0; col < 5; col++) {
+    const cx = 40 + col * 60 + (row % 2) * 30;
+    const cy = 40 + row * 52;
+    const pts = Array.from({ length: 6 }, (_, k) => {
+      const a = (Math.PI / 3) * k - Math.PI / 6;
+      return `${(cx + 24 * Math.cos(a)).toFixed(1)},${(cy + 24 * Math.sin(a)).toFixed(1)}`;
+    }).join(' ');
+    hex.push(pts);
+  }
+}
+---
+<svg class={cls} viewBox="0 0 320 300" fill="none" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <g stroke="currentColor" stroke-width="1" opacity=".55">
+    {hex.map((p) => <polygon points={p} />)}
+  </g>
+  <g stroke="currentColor" fill="none">
+    <circle cx="160" cy="150" r="118" stroke-width="1.2" stroke-dasharray="2 8" opacity=".7" />
+    <circle cx="160" cy="150" r="92" stroke-width="1.6" opacity=".6" />
+    <ellipse cx="160" cy="150" rx="150" ry="40" stroke-width="1" opacity=".5" transform="rotate(-18 160 150)" />
+  </g>
+  <g fill="currentColor">
+    <circle cx="278" cy="150" r="4" opacity=".8" />
+    <circle cx="70" cy="128" r="3" opacity=".7" />
+  </g>
+</svg>

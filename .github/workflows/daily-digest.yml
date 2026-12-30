@@ -1,0 +1,52 @@
+# （可选功能，默认关闭）每天北京时间 08:00（UTC 00:00）收集 10 条生物信息学公开条目，
+# 整份覆盖 src/data/daily-digest.json，不保留上一天。
+#
+# 启用方法（二选一）：
+#   1. 在仓库 Settings → Secrets and variables → Actions → Variables 新建变量 ENABLE_DAILY_DIGEST = true，
+#      之后每天的定时任务才会真正运行；
+#   2. 在 Actions 页面手动运行本工作流（workflow_dispatch），不受上面变量限制。
+# 未启用时，定时触发的任务会直接跳过。
+name: Daily bioinformatics digest
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DAILY_DIGEST == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Replace today's digest
+        run: node scripts/collect-daily-digest.mjs
+        env:
+          TZ: Asia/Shanghai
+      - name: Commit if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/daily-digest.json
+          if git diff --cached --quiet; then
+            echo '快报没有变化'
+            exit 0
+          fi
+          git commit -m 'content: 更新每日快报'
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "第 ${i} 次推送失败，同步 main 后重试"
+            git pull --rebase origin main
+            sleep 5
+          done
+          git push

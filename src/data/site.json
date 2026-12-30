@@ -1,0 +1,144 @@
+{
+  "title": "LumenHUD",
+  "titleEn": "LumenHUD Notes",
+  "subtitle": "生物信息学 · 学习笔记 · 工作日志",
+  "description": "用 LumenHUD 搭建的示例站：科幻悬浮面板风格的学习笔记与工作日志博客。",
+  "since": "2026-01-01",
+  "author": "示例作者",
+  "url": "https://example.com",
+  "basePath": "/",
+  "github": "https://github.com/",
+  "email": "",
+  "pageSize": 8,
+  "hero": {
+    "kicker": "BIOINFO · DAILY LOG",
+    "phrases": [
+      "今天从一条 read 开始 ✨",
+      "先把 FASTQ 质控做好，再往下走",
+      "把踩过的坑，写成留给未来的笔记 🗺️"
+    ],
+    "primaryLabel": "🧬 进入学习笔记",
+    "secondaryLabel": "📓 查看工作日志"
+  },
+  "announcement": {
+    "enabled": false,
+    "level": "info",
+    "text": "",
+    "link": "",
+    "linkLabel": "查看"
+  },
+  "nav": {},
+  "signals": [
+    {
+      "icon": "📡",
+      "title": "今日快报",
+      "desc": "阅读今天的生信快报",
+      "link": "/daily/"
+    },
+    {
+      "icon": "🧬",
+      "title": "复习笔记",
+      "desc": "重读一篇学习笔记",
+      "link": "/notes/"
+    },
+    {
+      "icon": "🌀",
+      "title": "随机一篇",
+      "desc": "随机跳转到一篇文章",
+      "link": "/random/"
+    },
+    {
+      "icon": "🗺️",
+      "title": "访客地图",
+      "desc": "在世界地图上标出你的位置",
+      "link": "/visitors/"
+    },
+    {
+      "icon": "🔗",
+      "title": "友链留言",
+      "desc": "友链与留言板",
+      "link": "/friends/"
+    }
+  ],
+  "theme": {
+    "defaultScene": "dawn",
+    "bootSequence": true,
+    "pulseFx": true,
+    "particles": true
+  },
+  "footer": {
+    "tagline": "记录学习与工作的每一天",
+    "powered": "Built with Astro · LumenHUD",
+    "showLicense": true
+  },
+  "about": {
+    "intro": "这里是一个用来记录**学习**与**日常工作**的小站。示例内容可以全部替换成你自己的笔记。",
+    "skills": [
+      "Linux",
+      "Bash",
+      "Python",
+      "R",
+      "conda / micromamba",
+      "samtools / bcftools",
+      "DESeq2"
+    ]
+  },
+  "visitorMap": {
+    "intro": "这张地图不会记录或上传你的位置。你的标记只根据浏览器时区在本机估算，仅你自己可见。",
+    "homeLabel": "博主所在时区",
+    "homeLat": 0,
+    "homeLon": 0,
+    "mapmyvisitorsId": ""
+  },
+  "friends": {
+    "intro": "这里是友链和留言板。想交换友链或留言，可以去 GitHub 发 Issue。",
+    "guestbookUrl": "",
+    "links": [
+      {
+        "name": "Astro",
+        "url": "https://astro.build",
+        "desc": "本站使用的静态站点框架",
+        "icon": "🚀"
+      },
+      {
+        "name": "bioRxiv",
+        "url": "https://www.biorxiv.org/collection/bioinformatics",
+        "desc": "生物信息学预印本",
+        "icon": "📄"
+      }
+    ]
+  },
+  "scenes": {
+    "dawn": {
+      "label": "",
+      "avatar": "",
+      "banner": ""
+    },
+    "night": {
+      "label": "",
+      "avatar": "",
+      "banner": ""
+    },
+    "ember": {
+      "label": "",
+      "avatar": "",
+      "banner": ""
+    },
+    "forest": {
+      "label": "",
+      "avatar": "",
+      "banner": ""
+    },
+    "field": {
+      "label": "",
+      "avatar": "",
+      "banner": ""
+    },
+    "dusk": {
+      "label": "",
+      "avatar": "",
+      "banner": ""
+    }
+  },
+  "guideImage": ""
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-01-01",
+  "timezone": "Asia/Shanghai",
+  "headline": "每日生信快报",
+  "note": "示例数据。启用每日快报 Action 后，这里每天会被当天的 10 条公开条目整份替换。",
+  "items": [
+    {
+      "rank": 1,
+      "title": "示例条目：了解 FASTQ 质量值",
+      "summary": "这是示例快报条目，用来展示每日快报页面的排版。启用自动收集后会被真实条目替换。",
+      "source": "示例",
+      "url": "https://example.com/",
+      "published": "2026-01-01"
+    },
+    {
+      "rank": 2,
+      "title": "示例条目：序列比对的基本思路",
+      "summary": "示例内容，不对应任何真实文章。",
+      "source": "示例",
+      "url": "https://example.com/",
+      "published": "2026-01-01"
+    },
+    {
+      "rank": 3,
+      "title": "示例条目：差异表达分析入门",
+      "summary": "示例内容，不对应任何真实文章。",
+      "source": "示例",
+      "url": "https://example.com/",
+      "published": "2026-01-01"
+    }
+  ]
+}

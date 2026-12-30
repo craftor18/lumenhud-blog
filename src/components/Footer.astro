@@ -1,0 +1,31 @@
+---
+import { withBase } from '../utils/base';
+import { SITE, FOOTER } from '../site.config';
+import { PROFILE } from '../utils/profile';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="left">
+      <p class="name"><span class="grad-text">{SITE.title}</span> · {FOOTER.tagline}</p>
+      <p class="muted small">© {year} {PROFILE.name}{FOOTER.showLicense && <> · 内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> 许可</>}</p>
+    </div>
+    <ul class="links">
+      <li><a href={withBase('/rss.xml')}>RSS</a></li>
+      <li><a href={withBase('/visitors/')}>访客地图</a></li>
+      <li><a href={withBase('/friends/')}>友链留言</a></li>
+      <li><a href={withBase('/sitemap-index.xml')}>Sitemap</a></li>
+      <li><a href={SITE.github} rel="noopener" target="_blank">GitHub</a></li>
+    </ul>
+  </div>
+  <p class="powered container muted small">{FOOTER.powered}</p>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 26px 0 18px; margin-top: 20px; }
+  .inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .name { margin: 0; font-weight: 600; }
+  .small { font-size: .85rem; margin: 4px 0 0; }
+  .links { display: flex; gap: 6px 16px; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+  .links a { color: var(--text-2); font-size: .92rem; }
+  .powered { text-align: center; margin-top: 14px; }
+</style>

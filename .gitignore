@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+test-results/
+screenshots/
+verify.out
+.preview.pid
+
+
+apps/**/target/
+apps/**/node_modules/
